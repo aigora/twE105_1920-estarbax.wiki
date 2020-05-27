@@ -15,13 +15,44 @@ también se peden encontrar todas las estructuras de datos usadas en el proyecto
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_2.png)
 
- Dentro del **main.c**, lo primero que haremos será escribir `#include "Funciones.h"`; de esta forma ya no será necesario reescribir las estructuras u otras directivas de tipo include porque ya están dentro de nuestra librería local.
 
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_3.png)
+Dentro de `Funciones.c` se encuentran las definiciones de cada una de las funciones cuyos prototipos hemos escrito en el `Funciones.h`; de hecho, lo primero que tenemos que hacer es escribir `#include "Funciones.h"` para que cuando se compile el proyecto se sepa que los prototipos de las funciones que estamos definiendo se encuentran dentro de ese fichero.
+
+
+
 
 
 
 El código principal está almacenado en un archivo llamado **main.c**. Dentro de este archivo se encuentran las llamadas a las funciones principales (aquellas que no están metidas dentro de otras funciones) mediante nuestra librería local **'Funciones.h'**, y además todas las interacciones principales con los ficheros.
+Dentro del **main.c**, lo primero que haremos será escribir `#include "Funciones.h"`; de esta forma podremos acceder a las funciones que ya están definidas e``n nuestra librería local, además de que ya no será necesario reescribir las estructuras u otras directivas de tipo include porque ya están dentro de la misma.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_3.png)
+
+### A continuación se dará una explicación del funcionamiento básico del programa:
+Dentro de un fichero llamado `fichero.txt` se encuentran los tres mapas del proyecto; lo primero que hace el programa es acceder a ese fichero, leer su contenido(los tres mapas) y almacenar cada uno de los mapas en una matriz con las dimensiones apropiadas.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_4.png)
+
+Este bucle for se repite un total de 3 veces, una por cada mapa. Una vez que se hayan leído todos los mapas, cerramos el fichero con `fclose(pf);` siendo pf el puntero que apunta al fichero.
+
+Después, se ejecuta nuestra función `menu();` por la cual podemos tomar 3 decisiones: Iniciar el juego; Leer las instrucciones del juego(mediante otra función `instrucciones();` que accede a otro fichero llamado `instrucciones.txt` del cual extrae las instrucciones con el objetivo de mostrarlas por pantalla); y Salir.
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_5.png)
+
+La función `menú();` funciona mediante un bucle do-while, sólo se puede introducir un 1,2 o 3; si introduces algo diferente se repite la petición. Este bucle do-while, junto con un switch posterior para evaluar la decisión; están metidos dentro de un bucle while del cual sólo se puede salir si el usuario decide jugar(continúa el prohrma) o salir(mediante la función `exit();` definida en `stdlib.h`).
+
+Cuando el usuario decide jugar, se definen una serie de parámetros necesarios para las posteriores llamadas de la función(`loop(...);`) que es la función principal del proyecto la cual se encarga de: movilidad de nuestro personaje, movilidad de los malos, comprobaciones( si estás muerto, si quedan frutas, si quedan malos), borrar la pantalla, imprimir por pantalla nuevamente el mapa(matriz) por el que vayamos...Todas estas funcionalidades las lleva a cabo a través de llamadas a otras funciones secundarias específicas para cada una de las tareas que acabamos de señalar. Como se puede intuir por el nombre, la función `loop(...);` es recursiva, es decir, cuando termina de ejecutarse se llama a ella misma otra vez, y así sucede ininterrumpidamente hasta que el usuario pulsa las tecla de pause 'q' (accediendo al menú que se explicó previamete) y selecciona 'Salir' o hasta que el usuario se pasa el mapa o el juego.
+
+
+
+
+
+##  A contnuación se dará una explicación para cada una de las funciones definidas en nuestra librería local:
+
+
+
+
+
+
 
 
 
