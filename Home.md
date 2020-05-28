@@ -29,7 +29,10 @@ Dentro del **main.c**, lo primero que haremos será escribir `#include "Funcione
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_3.png)
 
 ### A continuación se dará una explicación del funcionamiento básico del programa:
-Dentro de un fichero llamado `fichero.txt` se encuentran los tres mapas del proyecto; lo primero que hace el programa es acceder a ese fichero, leer su contenido(los tres mapas) y almacenar cada uno de los mapas en una matriz con las dimensiones apropiadas.
+Dentro de un fichero llamado `fichero.txt` se encuentran los tres mapas del proyecto; lo primero que hace el programa es acceder a ese fichero, leer su contenido(los tres mapas) y almacenar cada uno de los mapas en una matriz con las dimensiones apropiadas. 
+
+
+ Hubiera sido más fácil utilizando la librería `conio.h` que declara varias funciones útiles para mejorar el rendimiento de la «entrada y salida por consola» desde un programa. Sería como si la consola se hubiera convertido en unos ejes cartesianos con el eje **y** invertido, ya que la posición superior izquierda de la consola hubiese sido el (1,1).De este modo habría sido muy fácil manipular las posiciones de la consola a nuestro antojo. Sin embargo esta librería no es estándar de c. Finalmente decidimos utilizar matrices porque nos pareció la manera más sencilla de emular un mapa cuyos elementos fueran fácilmente accesibles mediante coordenadas.
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_4.png)
 
@@ -40,20 +43,23 @@ Después, se ejecuta nuestra función `menu();` por la cual podemos tomar 3 deci
 
 La función `menú();` funciona mediante un bucle do-while, sólo se puede introducir un 1,2 o 3; si introduces algo diferente se repite la petición. Este bucle do-while, junto con un switch posterior para evaluar la decisión; están metidos dentro de un bucle while del cual sólo se puede salir si el usuario decide jugar(continúa el progrma) o salir(mediante la función `exit();` definida en `stdlib.h`).
 
-Cuando el usuario decide jugar, se definen una serie de parámetros necesarios para las posteriores llamadas de la función(`loop(...);`) que es la función principal del proyecto la cual se encarga de: movilidad de nuestro personaje, movilidad de los malos, comprobaciones( si estás muerto, si quedan frutas, si quedan malos), borrar la pantalla, imprimir por pantalla nuevamente el mapa(matriz) por el que vayamos...Todas estas funcionalidades las lleva a cabo a través de llamadas a otras funciones secundarias específicas para cada una de las tareas que acabamos de señalar. Como se puede intuir por el nombre, la función `loop(...);` es recursiva, es decir, cuando termina de ejecutarse se llama a ella misma otra vez, y así sucede ininterrumpidamente hasta que el usuario pulsa las tecla de pause 'q' (accediendo al menú que se explicó previamete) y selecciona 'Salir' o hasta que el usuario se pasa el mapa o el juego.
+Cuando el usuario decide jugar, se definen una serie de parámetros(argumento) necesarios para las posteriores llamadas de la función(`loop(...);`) que es la función principal del proyecto la cual se encarga de: movilidad de nuestro personaje, movilidad de los malos, comprobaciones( si estás muerto, si quedan frutas, si quedan malos), borrar la pantalla, imprimir por pantalla nuevamente el mapa(matriz) por el que vayamos...Todas estas funcionalidades las lleva a cabo a través de llamadas a otras funciones secundarias específicas para cada una de las tareas que acabamos de señalar. Como se puede intuir por el nombre, la función `loop(...);` es recursiva, es decir, cuando termina de ejecutarse se llama a ella misma otra vez, y así sucede ininterrumpidamente hasta que el usuario pulsa las tecla de pause 'q' (accediendo al menú que se explicó previamete) y selecciona 'Salir' o hasta que el usuario se pase el mapa o el juego o muera.
 
-La llamada a la función `loop(...);` se realiza un total de 3 veces(una por cada mapa), todas las llamadas a esta función se encuentran dentro de un bucle while el cual seguirá funcionando mientras el número de vidas sea distinto de 0 y mientras el usuario no se haya pasado los tres mapas.
+La llamada a la función `loop(...);` se realiza un total de 3 veces(una por cada mapa) y cada vez que se realiza es necesario que el argumento de la función sea distinto ya que ese argumento es el que va a determinar las posiciones iniciales de buenos y malos, el mapa que cargar, la dirección inicial de movimiento de nuestro personaje...
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_7.png)
+
+Todas las llamadas a esta función se encuentran dentro de un bucle while el cual seguirá funcionando mientras el número de vidas sea distinto de 0 y mientras el usuario no se haya pasado los tres mapas.
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_6.png)
 
-Dentro del bucle while se realizan una serie de funcionalidades: determinar las posiciones iniciales de todos los malos, almacenar el número de veces que el usuario pulsa el teclado en la variable `teclazos`; contar cuál es el número de frutas que le quedan a nuestro personaje por comerse en el mapa en el que se encuentra mediante las variables `contfruta1,contfruta2,contfruta3` (teniendo en cuenta de que si el usuario se pasa el primer mapa, el número de frutas que le quedan por comerse sería 0);
+Dentro del bucle while se realizan una serie de funcionalidades: determinar las posiciones iniciales de nuestro personaje y de todos los malos, almacenar el número de veces que el usuario pulsa el teclado en la variable `teclazos`(ya que la función `loop(...);` está programada para devolver esta información);almacenar el número de frutas que le quedan a nuestro personaje por comerse en el mapa en el que se encuentra mediante las variables `contfruta1,contfruta2,contfruta3` (teniendo en cuenta de que si el usuario supera el primer mapa, el número de frutas que le quedarían por comerse sería 0);
 comprobante del número de vidas(si es 0 se termina el bucle) y comprobante de si te has pasado o no el mapa con el propósito de avanzar de nivel(avanzar dentro del bucle while).
 
 
+Dentro de la función `loop(...);`(cuya definición se encuentra en nuestra librería local) hay un switch que evalúa cuál de las 4 teclas direccionales hemos pulsado. Así se ve el caso en el que hemos pulsado la flecha de arriba(los otros tres casos son casi iguales, solo cambia la dirección en la que tenemos que cambiar las coordenadas):
 
-
-
-##  A contnuación se dará una explicación para cada una de las funciones definidas en nuestra librería local:
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_8.png)
 
 
 
