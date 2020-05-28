@@ -61,7 +61,57 @@ Dentro de la función `loop(...);`(cuya definición se encuentra en nuestra libr
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_8.png)
 
-Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla gracias a la funcionalidad `!kbhit()`.Cuando se acaba el switch, llegamos a una sentencia `getch();` que sirve para registrar la tecla que se ha pulsado. Si no es alguna de las teclas direccionales o q(menú de pause), la variable dir retoma su valor anterior almacenado al principio de `loop(...);` en `aux`, consecuentemente nuestro personaje proseguirá el camino con la dirección que llevaba desde un comienzo. Después `ultimo_comprobante(...);` la función `loop(...);` se vuelve a llamar a sí misma.
+Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla gracias a la funcionalidad `!kbhit()`.Cuando se acaba el switch, llegamos a una sentencia `getch();` que sirve para registrar la tecla que se ha pulsado. Si no es alguna de las teclas direccionales o 'q'(menú de pause), la variable dir retoma su valor anterior almacenado al principio de `loop(...);` en `aux`, consecuentemente nuestro personaje proseguirá el camino con la dirección que llevaba en un comienzo. Después de `ultimo_comprobante(...);` la función `loop(...);` se vuelve a llamar a sí misma.
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Come_9.png)
+
+## A continuación se van a explicar algunas funciones que están dentro de `loop(...);`:
+### La función : `int cuadrante(emplazamiento pos);`
+Esta función recibe en el argumento `emplazamiento pos` la posición de nuestro personaje dentro de la matriz. Si cortamos al mapa por los ejes centrales(vertical y horizontal) podemos diferenciar '**cuadrantes**' dentro del mapa(matriz). Con esta función sabremos en qué cuadrante se encuentran nuestro personaje.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_10.png)
+
+### La función : `void mueveMalos(emplazamiento vect[],char matriz[][ANC],int regist[],int z);`:
+Se encarga del movimiento de los enemigos(#).Consiste en un bucle for que se repetirá un número de veces igual al número de enemigos que haya. Dentro del for se obtendrán direcciones que se irán almacenando en la variable dir por medio de la función `notan_aleatorio(z);` la cual recibe como argumento el cuadrante en el que se encuentra nuestro personaje y devuelve una dirección(1,2,3,4) dependiendo del cuadrante en el que nos encontremos para que los enemigos '**nos persigan**'. Dentro del bucle for de `void mueveMalos();` hay un switch que evalúa la dirección que está almacenada en `dir`, dependiendo de ésta, los enemigos se moverá a un lado u otro.**Es la función que reposiciona a los enemigos**.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_11.png)
+
+### La función : `void borrar();`:
+Es una de las más importantes, ya que permite borrar la pantalla y así crear los 'fotogramas' del juego. Al principio esta función no estaba creada porque utilizábamos simplemente el comando `system("cls")`, que permite borrar la pantalla. El problema es que este tipo se comandos solo funcionan en Windows, entonces tuvimos que buscar otra manera de borrar la pantalla. Encontramos la solución en las secuencias de escape ANSI, que permiten controlar la posición del cursor, el color, y otras opciones en los terminales y emuladores de terminales. Tras informarnos debidamente sobre esta funcionalidad, descubrimos que Windows es el **único** sistema operativo en el que no funciona por defecto, habría que habilitarlas desde el propio ordenador. En consecuencia, ahora teníamos que buscar la forma de que el programa supiese si estábamos o no en Windows.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_12.png)
+
+El #ifdef es un comando del pre-procesador, y es una forma común de excluir o incluir partes del código fuente que se entrega finalmente al compilador, de manera condicional.
+
+### La función : `void imprimirmatriz(char mat[][ANC]);`:
+Sirve para mostrar por pantalla la matriz que le indiquemos en el argumento. Funciona mediante bucles for anidados.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_13.png)
+
+Este sería el resultado:
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_14.png)
+
+
+### La función : `int comprobante(char matriz[][ANC],char com);`:
+Tiene como argumento la matriz(mapa) en la que nos encontremos, y una variable de tipo char que es la que tendremos que evaluar. Esta función comprueba si la variable de tipo char que le hemos pasado en el argumento se encuentra en la matriz. Si esa variable existe como elemento de la matriz, la función devuelve 0, en caso contrario devuelve 1. El proceso de comprobación se realiza mediante bucles for anidados.
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_15.png)
+
+Gracias a esta función el programa sabe si estamos muertos o si queda fruta por comernos, por lo tanto, gracias a esta función podemos ganar y perder.
+
+
+Existen otras funciones que no son tan importantes como: `int strdown(int c);` que convierte las letras mayúsculas en minúsculas; `int ascii(char letra);` que devuelve el código ascii correspondiente a la variable letra de tipo char que le hemos pasado en el argumento; `int aleatorio(int q,int r);` que devuelve un número aleatorio(entero) entre la dos números que pongamos como argumento(lo consigue utilizando la librería `time.h` con funcionalidades como `rand();`); `int contador(char matriz[][ANC],char k);` que funciona parecido a la función comprobante, simplemente que en vez de determinar si un elemento existe dentro de una matriz, cuenta el número de veces que éste está presente; `void instrucciones();` que nos permite acceder a un fichero `instrucciones.txt` que contiene las instrucciones del juego, y las muestra por pantalla.
+
+Esta es la función `void instrucciones();` : 
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_16.png)
+
+
+
+
+
+
+
+
+
 
