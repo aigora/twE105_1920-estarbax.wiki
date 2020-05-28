@@ -61,6 +61,7 @@ Dentro de la función `loop(...);`(cuya definición se encuentra en nuestra libr
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_8.png)
 
-Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla gracias a la funcionalidad `!kbhit()`.Cuando se acaba el switch, llegamos a un bucle while que sirve para registrar la tecla que se ha pulsado. Si no es alguna de las teclas direccionales o q(menú de pause), la variable dir retoma su valor anterior almacenado al principio de `loop(...);` en `aux`, consecuentemente nuestro personaje proseguirá el camino con la dirección que llevaba desde un comienzo.
+Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla gracias a la funcionalidad `!kbhit()`.Cuando se acaba el switch, llegamos a una sentencia `getch();` que sirve para registrar la tecla que se ha pulsado. Si no es alguna de las teclas direccionales o q(menú de pause), la variable dir retoma su valor anterior almacenado al principio de `loop(...);` en `aux`, consecuentemente nuestro personaje proseguirá el camino con la dirección que llevaba desde un comienzo. Después `ultimo_comprobante(...);` la función `loop(...);` se vuelve a llamar a sí misma.
 
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Come_9.png)
 
