@@ -81,6 +81,8 @@ Es una de las más importantes, ya que permite borrar la pantalla y así crear l
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_12.png)
 
+[Uso de algnas secuencias de escape](https://www.youtube.com/watch?v=hGhlCY40jqI&t=90s)
+
 El #ifdef es un comando del pre-procesador, y es una forma común de excluir o incluir partes del código fuente que se entrega finalmente al compilador, de manera condicional.
 
 ### La función : `void imprimirmatriz(char mat[][ANC]);`:
