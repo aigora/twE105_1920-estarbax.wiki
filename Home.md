@@ -1,4 +1,4 @@
-# Bienvenidos a la wiki de el proyecto COMETELCOCO del grupo Estarbax.
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_9.png)# Bienvenidos a la wiki de el proyecto COMETELCOCO del grupo Estarbax.
 
 Este proyecto contiene la recreación del popular juego del _**Comecocos**_, y además, algunas funcionalidades añadidas que hemos ido implementando y que se detallarán a lo largo de esta wiki. Asimismo, como explicaremos más adelante, hemos conseguido que el código que hemos desarrollado sea portable para todo sistema operativo, lo cual fue un gran reto desde el principio.
 
@@ -62,3 +62,5 @@ Dentro de la función `loop(...);`(cuya definición se encuentra en nuestra libr
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_8.png)
 
 Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla`!kbhit()`.Cuando se acaba el switch, llegamos a un bucle while que sirve para registrar la tecla que se ha pulsado
+
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_9.png)
