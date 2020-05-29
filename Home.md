@@ -112,6 +112,7 @@ Esta es la función `void instrucciones();` :
 
 ## Ahora explicaremos el método de recuento de puntos: 
 -En el caso de no haber superado ningún mapa la puntuación obtenida solamente dependerá de las frutas comidas.
+
 -En el caso de haber superado algún mapa la puntuación dependerá de las frutas comidas, de los mapas superados y de los movimientos empleados en total. A menos número de movimientos más puntuación, de ahí restar una cantidad proporcional al número de movimientos empleados. También, dependiendo del número de movimientos, comerse una fruta contará más o menos. 
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/contador1.png)
