@@ -1,4 +1,4 @@
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_9.png)# Bienvenidos a la wiki de el proyecto COMETELCOCO del grupo Estarbax.
+# Bienvenidos a la wiki de el proyecto COMETELCOCO del grupo Estarbax.
 
 Este proyecto contiene la recreación del popular juego del _**Comecocos**_, y además, algunas funcionalidades añadidas que hemos ido implementando y que se detallarán a lo largo de esta wiki. Asimismo, como explicaremos más adelante, hemos conseguido que el código que hemos desarrollado sea portable para todo sistema operativo, lo cual fue un gran reto desde el principio.
 
@@ -119,7 +119,7 @@ Esta es la función `void instrucciones();` :
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/contador2.png)
 
 ##Explicación de cómo se guardan las puntuaciones en el fichero "Clasificacion.txt"
-Abrimos el fichero en modo lectura primero, y hacemos que lea el número de líneas que hay en el fichero. A continuación ordenamos los datos leídos según la puntuación obtenida de cada jugador. Si el jugador actual usa un nombre que ya había sido usado previamente, no se añadirá ninguna línea al fichero, simplemente se cambiará la puntuación de dicho jugador en la clasificación si ha obtenido una mayor puntuación o se dejará la puntuación previa si la actual no ha sido mayor. En caso de ser un jugador que usa un nombre no usado previamente, se añadirá otra línea en el fichero y se añadirán los datos del jugador. 
+Abrimos el fichero en modo lectura primero, y hacemos que lea el número de líneas que hay en el fichero. A continuación ordenamos los datos leídos según la puntuación obtenida de cada jugador. Si el jugador actual usa un nombre que ya había sido usado previamente, no se añadirá ninguna línea al fichero, simplemente se cambiará la puntuación de dicho jugador en la clasificación si ha obtenido una mayor puntuación o se dejará la puntuación previa si la actual no ha sido mayor. En caso de ser un jugador que utiliza un nombre no usado previamente, se añadirá otra línea en el fichero y se añadirán los datos del jugador. 
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion1.png)
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion2.png)
