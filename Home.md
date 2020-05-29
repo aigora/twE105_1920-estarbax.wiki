@@ -1,9 +1,10 @@
 # Bienvenidos a la wiki de el proyecto COMETELCOCO del grupo Estarbax.
 
-Este proyecto contiene la recreación del popular juego del _**Comecocos**_, y además, algunas funcionalidades añadidas que hemos ido implementando y que se detallarán a lo largo de esta wiki. Asimismo, como explicaremos más adelante, hemos conseguido que el código que hemos desarrollado sea portable para todo sistema operativo, lo cual fue un gran reto desde el principio.
+Este proyecto contiene la recreación del popular juego del _**Comecocos**_, y además, algunas funcionalidades añadidas que hemos ido implementando y que se detallarán a lo largo de esta wiki. Cuando comience el juego, nuestro objetivo será comernos la 'fruta' que tiene el símbolo `o`, y evitar a los enemigos(que tienen el símbolo `#`). Nuestro personaje será `D` y nos moveremos con la ayuda de las flechas direccionales.
 
 En este trabajo se han utilizado 5 librerías, 4 de ellas son librerías estándar de c(_stdio.h_; _string.h_; _stdlib.h_; _time.h_); y una quinta librería (**'Funciones.h'**) local la cual contiene las funciones que hemos creado específicamente para este proyecto.
 
+Además, hemos utilizado otros tres ficheros: `instrucciones.txt` que contiene las instrucciones del juego; `Clasificación.txt` que contiene la clasificación de todas las personas que hayan jugado y `fichero.txt` que contiene los tres mapas del juego.
 
 Todas las funciones que hemos definido para este proyecto están en nuestra librería local, para generar esta librería se tuvieron que crear dos archivos: `Funciones.h  y  Funciones.c` (es importante que los dos se llamen del mismo modo).
 Dentro de `Funciones.h` se encuntran todas las directivas de tipo include `#include <stdio.h>  #include <strlen.h> ...`;
