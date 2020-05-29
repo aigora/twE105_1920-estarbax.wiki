@@ -106,9 +106,8 @@ Existen otras funciones que no son tan importantes como: `int strdown(int c);` q
 
 Esta es la función `void instrucciones();` : 
 
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_16.png)
 
-
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/instrucciones.png)
 
 
 ##Ahora explicaremos el método de recuento de puntos: 
