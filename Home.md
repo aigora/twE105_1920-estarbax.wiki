@@ -115,15 +115,15 @@ Esta es la función `void instrucciones();` :
 -En el caso de no haber superado ningún mapa la puntuación obtenida solamente dependerá de las frutas comidas.
 -En el caso de haber superado algún mapa la puntuación dependerá de las frutas comidas, de los mapas superados y de los movimientos empleados en total. A menos número de movimientos más puntuación, de ahí restar una cantidad proporcional al número de movimientos empleados. También, dependiendo del número de movimientos, comerse una fruta contará más o menos. 
 
-![]((https://github.com/aigora/twE105_1920-estarbax/blob/master/images/contador1.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/contador1.png)
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/contador2.png)
 
 ##Explicación de cómo se guardan las puntuaciones en el fichero "Clasificacion.txt"
 Abrimos el fichero en modo lectura primero, y hacemos que lea el número de líneas que hay en el fichero. A continuación ordenamos los datos leídos según la puntuación obtenida de cada jugador. Si el jugador actual usa un nombre que ya había sido usado previamente, no se añadirá ninguna línea al fichero, simplemente se cambiará la puntuación de dicho jugador en la clasificación si ha obtenido una mayor puntuación o se dejará la puntuación previa si la actual no ha sido mayor. En caso de ser un jugador que usa un nombre no usado previamente, se añadirá otra línea en el fichero y se añadirán los datos del jugador. 
 
-![]((https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion1.png)
-![]((https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion2.png)
-![]((https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion3.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion1.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion2.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/clasificacion3.png)
 
 
 
