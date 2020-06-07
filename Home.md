@@ -4,21 +4,28 @@ Este proyecto contiene la recreación del popular juego del _**Comecocos**_, y a
 
 En un inicio, en este trabajo se utilizaron 5 librerías, 4 de ellas librerías estándar de c(_stdio.h_; _string.h_; _stdlib.h_; _time.h_); y una quinta librería (**'Funciones.h'**) local la cual contiene las funciones que hemos creado específicamente para este proyecto. 
 
-Sin embargo hubieron ciertos problemas de compilación. El principal problema fue que utilizamos tres funciones que no eran parte de c estándar: la función `sleep()` que funciona de manera diferente dependiendo del sistema operativo y las funciones `kbhit()  y  getch();` las cuales pertenecen a la librería `conio.h`, que tanto hemos intentado evitar a lo largo del trabajo debido a que no se pueden utilizar librerías que no son estándar de c. La razón por la cual en un inicio incluimos estas funciones es que, !no sabíamos que pertenecían a la librería no estándar `conio.h`! Y es que a la hora de compilar el proyecto en el **Dev-C++** sin ni siquiera incluir la cabecera `#include <conio.h>`, no nos mostraba ningún error de compilación. Cuando escribimos un programa con la función `printf();` (perteneciente a la librería estándar `stdio.h`), y no ponemos la cabecera `#include <stdio.h>` nos aparece un error de compilación y no nos deja continuar. Sin embargo, cuando se compilaba nuestro proyecto, incluyendo las funciones:`kbhit()  y  getch();` de `conio.h` y sin incluir la cabecera, no nos mostraba ningún error. 
+Sin embargo hubieron ciertos problemas de compilación. El principal problema fue que utilizamos tres funciones que no eran parte de c estándar: la función `sleep()` que funciona de manera diferente dependiendo del sistema operativo y las funciones `kbhit()  y  getch();` las cuales pertenecen a la librería `conio.h`, que tanto hemos intentado evitar a lo largo del trabajo debido a que no se pueden utilizar librerías que no sean estándar de c. La razón por la cual en un inicio incluimos estas funciones es que, !no sabíamos que pertenecían a la librería no estándar `conio.h`! Y es que a la hora de compilar el proyecto en el **Dev-C++** sin ni siquiera incluir la cabecera `#include <conio.h>`, no nos mostraba ningún error de compilación. Cuando escribimos un programa con la función `printf();` (perteneciente a la librería estándar `stdio.h`), y no ponemos la cabecera `#include <stdio.h>` nos aparece un error de compilación y no nos deja continuar. Sin embargo, cuando se compilaba nuestro proyecto, incluyendo las funciones:`kbhit()  y  getch();` de `conio.h` y sin incluir la cabecera, no nos mostraba ningún error ni ninguna advertencia.
 
- El hecho es que las funciones `kbhit()  y  getch();` jugaban un papel muy importante en nuestro proyecto y por más que buscamos maneras de reemplazar sus funcionalidades, no encontramos una solución. 
+Por lo tanto, recomendamos a las generaciones venideras que tengan esto en cuanta al hacer un proyecto de informática. **El compilador de **Dev-C++** compila ciertas funciones de algunas librerías no estándar sin tener que poner la cabecera.** Aseguraos de que las funciones que se utilicen en vuestro proyecto sean todas estándar de c.
 
-Además, hemos utilizado otros tres ficheros: `instrucciones.txt` que contiene las instrucciones del juego; `Clasificación.txt` que contiene la clasificación de todas las personas que hayan jugado y `fichero.txt` que contiene los tres mapas del juego.
+ El hecho es que las funciones `kbhit()  y  getch();` jugaban un papel muy importante en nuestro proyecto y por más que buscamos maneras de reemplazar sus funcionalidades, no encontramos una solución. Al parecer resulta imposible sustituir o emular el propósito de estas funciones(haciendo, además, que el programa sea portable); utilizando sólo librerías estándar de c. Tal vez sería posible con librerías como `termios  o  ncurses`, sin embargo no son librerías estándar. A pesar de esto, decidimos hacer dos variantes del proyecto: en una de ellas se ha incluido la cabecera `#include <conio.h>` y se han dejado las funcionalidades `kbhit() y getch()` (el programa conserva, por tanto, su relativa fluidez); en la otra se han eliminado estas funciones no estándar y, como resultan ser funciones irremplazables, hemos tenido que cambiar el funcionamiento del proyecto(no va tan fluido porque hay que esperar a que el usuario teclee una dirección para que los personajes se muevan)
+
+
+Se han utilizado otros tres ficheros(aparte del que contiene las funciones específicas del proyecto): `instrucciones.txt` que contiene las instrucciones del juego; `Clasificación.txt` que contiene la clasificación de todas las personas que hayan jugado y `fichero.txt` que contiene los tres mapas del juego.
 
 Todas las funciones que hemos definido para este proyecto están en nuestra librería local, para generar esta librería se tuvieron que crear dos archivos: `Funciones.h  y  Funciones.c` (es importante que los dos se llamen del mismo modo).
 Dentro de `Funciones.h` se encuntran todas las directivas de tipo include `#include <stdio.h>  #include <strlen.h> ...`;
-también se pueden encontrar todas las estructuras de datos usadas en el proyecto;
+también se pueden encontrar todas las estructuras de datos usadas en el proyecto. 
 
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/struct.png)
+**Versión sin `conio.h`**
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Sin_1.png)
+
+**Versión con `conio.h`**
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Con_1.png)
 
  y por último, los prototipos de todas las funciones que se han creado específicamente para el trabajo.
 
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_2.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Con_2.png)
 
 
 Dentro de `Funciones.c` se encuentran las definiciones de cada una de las funciones cuyos prototipos hemos escrito en el `Funciones.h`; de hecho, lo primero que tenemos que hacer es escribir `#include "Funciones.h"` para que cuando se compile el proyecto se sepa que los prototipos de las funciones que estamos definiendo se encuentran dentro de ese fichero.
@@ -37,7 +44,7 @@ Dentro del **main.c**, lo primero que haremos será escribir `#include "Funcione
 Dentro de un fichero llamado `fichero.txt` se encuentran los tres mapas del proyecto; lo primero que hace el programa es acceder a ese fichero, leer su contenido(los tres mapas) y almacenar cada uno de los mapas en una matriz con las dimensiones apropiadas. 
 
 
- Hubiera sido más fácil utilizando la librería `conio.h` que declara varias funciones útiles para mejorar el rendimiento de la «entrada y salida por consola» desde un programa. Sería como si la consola se hubiera convertido en unos ejes cartesianos con el eje **y** invertido, ya que la posición superior izquierda de la consola hubiese sido el (1,1).De este modo habría sido muy fácil manipular las posiciones de la consola a nuestro antojo. Sin embargo esta librería no es estándar de c. Finalmente decidimos utilizar matrices porque nos pareció la manera más sencilla de emular un mapa cuyos elementos fueran fácilmente accesibles mediante coordenadas.
+ Si se hubiera utilizado la famosa librería `conio.h` desde un principio, hubiera sido más fácil realizar el proyecto ya que esta librería declara varias funciones útiles para mejorar el rendimiento de la «entrada y salida por consola» desde un programa. Sería como si la consola se hubiera convertido en unos ejes cartesianos con el eje **y** invertido, ya que la posición superior izquierda de la consola hubiese sido el (1,1).De este modo habría sido muy fácil manipular las posiciones de la consola a nuestro antojo. Sin embargo esta librería no es estándar de c(hay que recordar que decidimos incluir la librería `conio.h` y las variaciones del proyecto días antes de entregar el trabajo, después de que nos enteráramos de los errores de compilación, por eso todo el proyecto está hecho sin ayuda de esta librería, sin incluir las funciones `kbhit() y getch()` ). Finalmente decidimos utilizar matrices porque nos pareció la manera más sencilla de emular un mapa cuyos elementos fueran fácilmente accesibles mediante coordenadas.
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_4.png)
 
@@ -60,7 +67,7 @@ La llamada a la función `loop(...);` se realiza un total de 3 veces(una por cad
 Todas las llamadas a esta función se encuentran dentro de un bucle while el cual seguirá funcionando mientras el número de vidas sea distinto de 0 y mientras el usuario no se haya pasado los tres mapas.
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_6.png)
-
+``
 Dentro del bucle while se realizan una serie de funcionalidades: determinar las posiciones iniciales de nuestro personaje y de todos los malos, almacenar el número de veces que el usuario pulsa el teclado en la variable `teclazos`(ya que la función `loop(...);` está programada para devolver esta información);almacenar el número de frutas que le quedan a nuestro personaje por comerse en el mapa en el que se encuentra mediante las variables `contfruta1,contfruta2,contfruta3` (teniendo en cuenta de que si el usuario supera el primer mapa, el número de frutas que le quedarían por comerse sería 0);
 comprobante del número de vidas(si es 0 se termina el bucle) y comprobante de si te has pasado o no el mapa con el propósito de avanzar de nivel(avanzar dentro del bucle while).
 
@@ -68,6 +75,11 @@ comprobante del número de vidas(si es 0 se termina el bucle) y comprobante de s
 Dentro de la función `loop(...);`(cuya definición se encuentra en nuestra librería local) hay un switch que evalúa cuál de las 4 teclas direccionales hemos pulsado. Así se ve el caso en el que hemos pulsado la flecha de arriba(los otros tres casos son casi iguales, solo cambia la dirección en la que tenemos que cambiar las coordenadas):
 
 ![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Com_8.png)
+
+La imagen de arriba corresponde a la versión del proyecto con `conio.h`, ya que se incluye `kbhit();`(al final del while, `gecth();` está más abajo). En la versión sin `conio.h` se cambian los `while` dentro de cada caso del `switch` de `loop(...);` y además se elimina `kbiht(); y getch();`. Esto hace que el proyecto cambie de una manera importante, antes si el usuario pulsaba la tecla direccional derecha 1 vez, el personaje se movía ininterrumpidamente hasta que muriese, ganase o se encontrara con una pared; ahora sin la función `kbhit()` si el usuario pulsa 1 vez la 'd'(derecha), el personaje se mueve sólo una vez. Esto hace que la jugabilidad sea menos fluida como se anticipó antes.
+
+Cabe destacar que el movimiento en el proyecto con `conio.h` se realiza con las teclas direccionales debido a la presencia de la función `getch();`. En la otra versión del proyecto, sin esa función no se pueden capturar las teclas direccionales y tuvimos que cambiar las teclas de movimiento: W,A,S,D(no importa si se teclean en mayúsculas o minúsculas).
+
 
 Los bucles existentes dentro del switch terminan cuando se pulsa una nueva tecla gracias a la funcionalidad `!kbhit()`.Cuando se acaba el switch, llegamos a una sentencia `getch();` que sirve para registrar la tecla que se ha pulsado. Si no es alguna de las teclas direccionales o 'q'(menú de pause), la variable dir retoma su valor anterior almacenado al principio de `loop(...);` en `aux`, consecuentemente nuestro personaje proseguirá el camino con la dirección que llevaba en un comienzo. Después de `ultimo_comprobante(...);` la función `loop(...);` se vuelve a llamar a sí misma.
 
@@ -115,7 +127,7 @@ Existen otras funciones que no son tan importantes como: `int strdown(int c);` q
 Esta es la función `void instrucciones();` : 
 
 
-![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/instrucciones.png)
+![](https://github.com/aigora/twE105_1920-estarbax/blob/master/images/Sin_2.png)
 
 
 ## Ahora explicaremos el método de recuento de puntos: 
